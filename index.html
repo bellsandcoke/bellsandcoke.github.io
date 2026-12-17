@@ -24,7 +24,10 @@ button{cursor:pointer}
 <body>
 <style>
 header{background:#17171b;color:#fff;padding:28px 0 0}
-.grid{display:flex;gap:3px;margin-bottom:14px}
+.top{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.grid{display:flex;gap:3px}
+.startbtn{background:var(--acc);color:#17171b;text-decoration:none;font:800 16px Rubik,system-ui,sans-serif;padding:12px 18px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center}
+.startbtn[aria-current]{box-shadow:0 0 0 3px #fff}
 .grid span{width:clamp(24px,7vw,52px);aspect-ratio:1;background:#fff;color:#17171b;display:grid;place-items:center;font:800 clamp(18px,4vw,28px) Rubik,sans-serif;position:relative}
 .grid span.y{background:var(--acc)}
 .grid span.b{background:#2a2b31}
@@ -39,10 +42,10 @@ nav a:hover:not([aria-current]){background:#2a2b31}
 </style>
 <header>
 <div class="wrap">
-<div class="grid" aria-hidden="true"><span class="y"><i>1</i>I</span><span>Z</span><span>Z</span><span class="y">Y</span><span class="b"></span><span><i>2</i>I</span><span class="y">Z</span><span>Z</span><span>Y</span></div>
+<div class="top"><div class="grid" aria-hidden="true"><span class="y"><i>1</i>I</span><span>Z</span><span>Z</span><span class="y">Y</span><span class="b"></span><span><i>2</i>I</span><span class="y">Z</span><span>Z</span><span>Y</span></div><a class="startbtn" href="#start">talking you through it from the top →</a></div>
 <h1>izzy helps izzy with cryptics</h1>
 <p>right bells. this has every indicator i've met and we'll ever meet, and how each lil trick works. every clue you crack you can add and explain and everything in here already has a full clue bank and hints and is properly filled in for ya perusal x</p>
-<nav id="nav"><a href="#start">talking you through it from the top</a><a href="#clues">Clues</a><a href="#indicators">Indicator bank</a><a href="#techniques">How each trick works</a><a href="#add">Add today's clue</a></nav>
+<nav id="nav"><a href="#clues">Clues</a><a href="#indicators">Indicator bank</a><a href="#techniques">How each trick works</a><a href="#add">Add today's clue</a></nav>
 </div>
 </header>
 
@@ -887,7 +890,7 @@ $("lesson").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(
 
 /* ---------- routing ---------- */
 const views=["start","clues","indicators","techniques","add"];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"clues";for(const x of views)$("v-"+x).classList.toggle("on",x===v);document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));if(v==="indicators")renderBank();if(v==="techniques")renderTechs();if(v==="start")renderLesson()}
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"clues";for(const x of views)$("v-"+x).classList.toggle("on",x===v);document.querySelectorAll("#nav a,.startbtn").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));if(v==="indicators")renderBank();if(v==="techniques")renderTechs();if(v==="start")renderLesson()}
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 
 function renderAll(){renderTypeChips();renderClues();route()}
