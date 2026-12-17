@@ -42,7 +42,7 @@ nav a:hover:not([aria-current]){background:#2a2b31}
 <div class="grid" aria-hidden="true"><span class="y"><i>1</i>I</span><span>Z</span><span>Z</span><span class="y">Y</span><span class="b"></span><span><i>2</i>I</span><span class="y">Z</span><span>Z</span><span>Y</span></div>
 <h1>izzy helps izzy with cryptics</h1>
 <p>right bells. this has every indicator i've met and we'll ever meet, and how each lil trick works. every clue you crack you can add and explain and everything in here already has a full clue bank and hints and is properly filled in for ya perusal x</p>
-<nav id="nav"><a href="#clues">Clues</a><a href="#indicators">Indicator bank</a><a href="#techniques">How each trick works</a><a href="#add">Add today's clue</a></nav>
+<nav id="nav"><a href="#start">talking you through it from the top</a><a href="#clues">Clues</a><a href="#indicators">Indicator bank</a><a href="#techniques">How each trick works</a><a href="#add">Add today's clue</a></nav>
 </div>
 </header>
 
@@ -78,6 +78,37 @@ mark.d{background:var(--def)}mark.i{background:var(--ind)}mark.f{background:var(
 .own button{border:0;background:none;color:var(--soft);font-size:13px;text-decoration:underline;min-height:32px}
 </style>
 <main class="wrap">
+
+<section class="view" id="v-start">
+<style>
+.course{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:800px){.course{grid-template-columns:minmax(0,1fr)}.lnav{position:static!important;max-height:none!important}}
+.lnav{display:block;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--card);border-radius:16px;padding:12px}
+.lnav h3{font-size:14px;margin:12px 6px 4px;color:var(--soft);font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800}
+.lnav h3:first-child{margin-top:2px}
+.lnav summary{list-style:none}.lnav button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px;font-weight:700;font-size:15px;min-height:40px}
+.lnav button[aria-current]{background:var(--ink);color:var(--bg)}
+.lnav .done::after{content:"✓";margin-left:auto;font-weight:800}
+.lesson .crs{font-weight:800;color:var(--soft);font-size:14px}
+.lesson h2{font-size:clamp(28px,4vw,40px);margin:4px 0 14px;display:flex;gap:12px;align-items:center}
+.lesson h2 .sw{width:22px;height:22px;border-radius:6px;flex:none}
+.lesson>p{max-width:68ch;margin:0 0 12px;font-size:17px}
+.demo{background:var(--card);border-radius:16px;padding:18px;margin:18px 0}
+.demo .q{font:500 clamp(20px,2.8vw,26px)/1.35 Rubik,sans-serif;margin:0 0 10px}
+.demo .q mark{border-radius:4px;padding:0 3px;color:inherit}
+.key{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:800;margin-bottom:8px}
+.key span{border-radius:6px;padding:2px 8px}
+.tryh{font-size:22px;margin:26px 0 10px}
+.prac{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+.prac input{padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;text-transform:uppercase;flex:0 1 220px}
+.prac .ok{font-weight:800}
+.lesson .cards{margin-top:6px}
+.lnext{display:flex;justify-content:space-between;gap:10px;margin-top:28px;flex-wrap:wrap}
+.lnext button{border:0;border-radius:12px;padding:12px 18px;font:800 16px Rubik,system-ui,sans-serif;min-height:48px;background:var(--card)}
+.lnext .go{background:var(--acc);color:#17171b}
+</style>
+<div class="course"><details class="lnav" id="lwrap" open><summary style="cursor:pointer;font-weight:800;padding:4px 6px;min-height:32px">all lessons ▾</summary><div id="lnav"></div></details><article class="lesson" id="lesson"></article></div>
+</section>
 
 <section class="view" id="v-clues">
 <div class="tools">
@@ -127,7 +158,7 @@ mark.d{background:var(--def)}mark.i{background:var(--ind)}mark.f{background:var(
 .tech h2{font-size:26px;display:flex;gap:10px;align-items:center}
 .tech ul{margin:8px 0;padding-left:20px}
 .tech .ex{background:var(--card);border-radius:14px;padding:14px}
-.tech .ex .q{font:500 19px/1.35 Rubik}
+.tech .ex .q{font:500 19px/1.35 Rubik,system-ui,sans-serif}
 .tech a{color:inherit;font-weight:800}
 </style>
 <h2 style="font-size:30px;margin-bottom:12px">The basics</h2>
@@ -144,7 +175,7 @@ mark.d{background:var(--def)}mark.i{background:var(--ind)}mark.f{background:var(
 .row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
 .indrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
 .indrow button{border:0;background:var(--card);border-radius:10px;font-size:20px}
-.save{background:var(--acc);color:#17171b;border:0;border-radius:12px;padding:14px 20px;font:800 17px Rubik;min-height:48px}
+.save{background:var(--acc);color:#17171b;border:0;border-radius:12px;padding:14px 20px;font:800 17px Rubik,system-ui,sans-serif;min-height:48px}
 .msg{font-weight:800}
 fieldset{border:2px solid var(--line);border-radius:12px;padding:10px 12px}
 legend{font-weight:800;padding:0 4px}
@@ -543,6 +574,116 @@ const BASICS = [
 ["How to start","1) Find the definition at one end. 2) Look for an indicator. 3) Find fodder next to it with the right number of letters. 4) Check the answer means the definition."],
 ["Hints are fine","Good solvers use hints – it's how you learn. Getting the answer first and working out why afterwards is totally normal."]
 ];
+// "talking you through it from the top" – beginner course. try = answers of clues in the bank to practise on.
+const COURSES = [
+{name:"Start here", blurb:"What a cryptic clue actually is, and how to attack one.", lessons:[
+{t:"What's a cryptic clue?", k:"link", p:[
+"Every cryptic clue is a tiny puzzle with two halves glued together.",
+"The DEFINITION is a normal, straight meaning of the answer – like an ordinary crossword. It's always at the very start or the very end of the clue. Never in the middle.",
+"The WORDPLAY is the rest: a set of instructions for building the answer out of letters.",
+"Both halves lead to the same answer. That's how you know you've got it right – the definition and the wordplay agree."],
+demo:"RESCUE", demoNote:"'save' (blue) is the definition. 'somehow' (pink) tells you to mix up 'secure' (yellow). Mix SECURE → RESCUE, which means save. Both halves agree!", try:[]},
+{t:"The words for the bits", k:"link", p:[
+"FODDER – the raw letters or words you'll be working on.",
+"INDICATOR – the word that tells you what to do with the fodder: mix it up, hide it, flip it, chop bits off…",
+"SURFACE – the sentence the clue pretends to be. It's there to trick you. 'Croupier to go wild in Caribbean island' sounds like a casino story, but it's really just instructions.",
+"ENUMERATION – the numbers in brackets. (6,4) means two words: 6 letters, then 4.",
+"LINK WORDS – little words like 'for', 'is', 'in', 'gives' that glue the two halves together. They usually don't do anything."],
+try:[]},
+{t:"How to attack any clue", k:"link", p:[
+"1. Look at both ends. Which end could be the definition?",
+"2. Look for an indicator – a word that sounds like an instruction (crazy, back, inside, sounds like, without…).",
+"3. Find fodder next to it with the right number of letters. Count them!",
+"4. Do the trick, then check your answer means the definition.",
+"Stuck? Use the hints. Good solvers use hints all the time – it's how you learn. And getting the answer first then working out why is completely normal."],
+try:["STOP"]}
+]},
+{name:"Letterplay", blurb:"Moving the letters that are already in the clue.", lessons:[
+{t:"Anagrams", k:"anagram", p:[
+"The easiest one to start with. Take some letters and scramble them into a new word.",
+"The indicator suggests mess, movement, change or madness: crazy, wild, broken, upset, somehow, could be, remade, out…",
+"The fodder sits right next to the indicator and has EXACTLY the right number of letters. Counting is your best friend.",
+"Odd names or phrases ('ay Fred', 'Tim vain', 'any thug') are a big giveaway – they're usually anagram fodder."],
+try:["RESCUE","COPILOT","NAUGHTY"]},
+{t:"Hidden words", k:"hidden", p:[
+"The answer is sitting right there in the clue, letters in order, spread across a few words. You just have to spot it.",
+"Indicators mean hold, hide, show or 'part of': in, inside, contains, holds, harbours, part of, some…",
+"Weird punctuation – hyphens, quote marks, dashes – is often there to hide where the words join. Ignore the spaces and read straight through."],
+try:["EDICTS","PATRIOTISM","ON THE ROOF"]},
+{t:"Reversals", k:"reversal", p:[
+"Read some letters backwards.",
+"Indicators are about going back or turning: back, returned, comes back, around, retiring, reflected…",
+"On their own they're easy. They get sneaky when they team up with something else – like flipping a word you've swapped in (agent = REP, backwards = PER)."],
+try:["STOP","PAMPER"]},
+{t:"Picking letters", k:"selector", p:[
+"Take just some of the letters from a word, by their position.",
+"First letters: first, head, leader, initially, originally, starts. Last letters: finally, end, tail, last.",
+"Middle: heart, middle, centre, core. Outside: borders, edges, extremely, bottle of. Every other letter: odd, even, regularly, alternate.",
+"If a word in the clue points at a position, it's probably one of these."],
+try:["DUST","COLD","CLOSET"]}
+]},
+{name:"Wordplay", blurb:"Swapping words for other words, then building with them.", lessons:[
+{t:"Swapping words", k:"abbreviation", p:[
+"Very often a word in the clue isn't used as it is – you swap it for something else first. There's no indicator for this; you just have to try.",
+"It can be a SYNONYM (hill = MOUNT, shut = CLOSE) or a SHORT FORM (United Nations = UN, American lawyer = DA, ship = SS).",
+"The regulars worth learning: numbers become Roman numerals (five = V), anything round is O, and NATO words become letters (Whiskey = W). There's a full list in the indicator bank."],
+try:["AMOUNT","UNFOLDS","DAIS"]},
+{t:"Building blocks", k:"charade", p:[
+"Build the answer piece by piece, like Lego: swap each bit for a short word and join them in order.",
+"Little words tell you the order: before, after, with, on, takes, follows.",
+"Once you've got a few letters, try splitting the answer into chunks – it often clicks."],
+try:["CONSPIRACY","DOWNFALL","PROPOSED"]},
+{t:"Containers", k:"container", p:[
+"Put one piece inside another. NAG inside CARE gives CAR-NAG-E.",
+"There are two directions. 'A in B' (in, into, inside, entering) or 'B around A' (around, about, holds, grabs, hugs, wearing).",
+"The pieces can be words from the clue, swapped words, or single letters."],
+try:["CARNAGE","MINCER","PREFER"]},
+{t:"Deletions", k:"deletion", p:[
+"Take something away.",
+"Indicators are about losing, leaving or being without: without, loses, drops, gone, leaving, no…",
+"Some tell you exactly what goes: headless = lose the first letter, endless = the last, heartless = the middle.",
+"Capital letters or quote marks in the clue often show exactly what to remove (CD, \"in\")."],
+try:["IMAGES","ENSURE","DRESSAGE"]},
+{t:"Homophones", k:"homophone", p:[
+"No moving letters at all – just sounds. Swap something for a word that SOUNDS the same.",
+"Indicators are about hearing or speaking: sounds like, said, we hear, reportedly, mentioned, apparently, calls…",
+"Usually you swap in a synonym first, then say it out loud (two deer → too dear). Accents vary, so 'close enough' counts.",
+"Bonus: if a clue mentions Spooner, swap the first sounds of two words (dare who → hair do)."],
+try:["CENTRE","TOO DEAR","HAIRDO"]}
+]},
+{name:"Weirdplay", blurb:"The odd ones. Once you know they exist, they're fun.", lessons:[
+{t:"Double definitions", k:"double", p:[
+"No wordplay at all – just two different meanings of the same word, side by side.",
+"If you can't find any indicator, try splitting the clue into two halves. Does each half mean the same answer on its own?",
+"Short clues of two to four words are often double definitions."],
+try:["TAKES OFF","NOBODY","TURNS IN"]},
+{t:"&lits (all-in-one)", k:"andlit", p:[
+"Here the whole clue is the wordplay AND the whole clue is the definition, at the same time.",
+"They usually end with an exclamation mark '!'.",
+"Solve the wordplay as normal, then reread the whole clue as a description of the answer."],
+try:["DORMITORY","TAXI"]},
+{t:"Rebus (say what you see)", k:"rebus", p:[
+"The clue shows you what some wordplay has DONE, rather than telling you to do it.",
+"Signs: the clue looks strange (odd letters, gaps, numbers), or the answer is longer than the clue.",
+"Describe out loud what's happening to the text, and you're usually most of the way there."],
+try:["WATER","EYE TO EYE"]},
+{t:"Looks like (homoglyphs)", k:"homoglyph", p:[
+"The 'looks like' version of a homophone. Something shaped like a letter can stand in for it: a ring or egg = O, a hook = J, a lightning bolt = Z.",
+"Watch for words about shape or sight: shaped, to the eye, by the look of it."],
+try:["DOG"]},
+{t:"Translations", k:"translation", p:[
+"Translate a tiny common word into another language: the French → LE, Spanish 'and' → Y, one in Berlin → EIN.",
+"The clue will mention a country, city or nationality. Texting or messaging can mean text-speak (you → U)."],
+try:["LEMON"]}
+]},
+{name:"Mix it up", blurb:"Real clues use two or three tricks at once.", lessons:[
+{t:"Clue mix", k:"charade", p:[
+"Now you won't be told which trick is coming. Same process as always: definition at one end, find the indicators, count your letters.",
+"Most clues are just two small tricks stuck together – a swapped word plus an anagram, or picked letters plus building blocks.",
+"Once you've cracked these, head to the clue bank and try the rest. Then add each day's Minute Cryptic as you go x"],
+try:["VIRTUOSO","BRISK","ATTEMPT","TRAVERSE"]}
+]}
+];
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -571,7 +712,7 @@ function marked(c,show){
 }
 
 /* ---------- clue cards ---------- */
-function cardHTML(c){
+function cardHTML(c,prac){
   const o=state.open[c.id]||{};
   const types=(c.t||[]);
   const src=c.src==="ours"?"From our notes":c.src==="example"?"Extra example for a missing technique":`cracked by ${esc(c.by||"izzy")}${c.date?" · "+esc(c.date):""}`;
@@ -588,7 +729,7 @@ function cardHTML(c){
   return `<article class="card" id="c-${esc(c.id)}">
 <p class="q">${marked(c,o)} <span style="color:var(--soft)">(${esc(c.e||"?")})</span></p>
 <div class="meta">${state.hideTypes&&!o.ans&&!o.how?"":types.map(tagHTML).join("")} ${src}</div>
-<div class="btns">${hints.length?`<button data-id="${esc(c.id)}" data-k="hint" aria-pressed="${!!o.hint}">${o.hint>=hints.length?"Hide hints":o.hint?"Next hint":"Hint"}</button>`:""}${b("def","Definition")}${b("ind","Indicator")}${b("fod","Fodder")}${b("how","How it works")}${b("ans","Answer","ans")}${b("all","just fucking tell me i give up i need you to talk me through it right now")}</div>
+${prac?`<div class="prac"><input aria-label="Your answer" placeholder="your answer" data-ans="${esc(c.a)}"><button class="chip" data-check>check</button><span class="ok" role="status"></span></div>`:""}<div class="btns"${prac?' style="margin-top:10px"':""}>${hints.length?`<button data-id="${esc(c.id)}" data-k="hint" aria-pressed="${!!o.hint}">${o.hint>=hints.length?"Hide hints":o.hint?"Next hint":"Hint"}</button>`:""}${b("def","Definition")}${b("ind","Indicator")}${b("fod","Fodder")}${b("how","How it works")}${b("ans","Answer","ans")}${b("all","just fucking tell me i give up i need you to talk me through it right now")}</div>
 ${rev?`<div class="rev">${rev}</div>`:""}
 ${c.src==="added"?`<div class="own"><button data-edit="${esc(c.id)}">Edit</button><button data-del="${esc(c.id)}">${state.confirm===c.id?"Tap again to delete":"Delete"}</button></div>`:""}
 </article>`;
@@ -609,8 +750,8 @@ function renderTypeChips(){
   $("hideTypes").setAttribute("aria-pressed",state.hideTypes);
   $("hideTypes").textContent=state.hideTypes?"Clue types hidden":"Clue types shown";
 }
-$("cards").addEventListener("click",e=>{
-  const t=e.target.closest("button");if(!t)return;
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".card button");if(!t)return;
   if(t.dataset.edit)return startEdit(t.dataset.edit);
   if(t.dataset.del){const id=t.dataset.del;if(state.confirm===id){state.confirm=null;removeClue(id)}else{state.confirm=id;renderClues()}return}
   const id=t.dataset.id,k=t.dataset.k;if(!id)return;
@@ -619,7 +760,9 @@ $("cards").addEventListener("click",e=>{
   if(k==="hint"){const n=(c.h||[]).filter(Boolean).length;o.hint=(o.hint||0)>=n?0:(o.hint||0)+1}
   else if(k==="all"){const on=!o.all;Object.assign(o,{all:on,def:on,ind:on,fod:on,how:on,ans:on,hint:on?(c.h||[]).length:0})}
   else o[k]=!o[k];
-  const el=$("c-"+id);el.outerHTML=cardHTML(c);
+  const art=t.closest("article"),pi=art.querySelector(".prac input"),pv=pi?pi.value:"",pm=pi?art.querySelector(".prac .ok").textContent:"";
+  art.insertAdjacentHTML("beforebegin",cardHTML(c,!!pi));const nu=art.previousElementSibling;art.remove();
+  if(pi){nu.querySelector(".prac input").value=pv;nu.querySelector(".prac .ok").textContent=pm}
 });
 $("q").addEventListener("input",e=>{state.q=e.target.value;renderClues()});
 $("typeChips").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;const k=b.dataset.t;state.types.has(k)?state.types.delete(k):state.types.add(k);renderTypeChips();renderClues()});
@@ -713,9 +856,38 @@ $("addForm").addEventListener("submit",async e=>{
 });
 async function removeClue(id){try{await store.del("clues",id)}catch(err){$("dbStatus").textContent="Couldn't delete: "+err.message}}
 
+
+/* ---------- beginner course ---------- */
+const LESSONS=COURSES.flatMap((c,ci)=>c.lessons.map(l=>({...l,course:c.name,blurb:c.blurb})));
+let li=0,doneL={};
+try{const s=JSON.parse(localStorage.getItem("cb-course")||"{}");li=Math.min(s.li|0,LESSONS.length-1);doneL=s.done||{}}catch(e){}
+const saveL=()=>{try{localStorage.setItem("cb-course",JSON.stringify({li,done:doneL}))}catch(e){}};
+const byAns=a=>allClues().find(c=>c.a===a);
+function renderLesson(){
+  let n=0;
+  $("lnav").innerHTML=COURSES.map(c=>`<h3>${esc(c.name)}</h3>`+c.lessons.map(l=>{const i=n++;return `<button data-li="${i}"${i===li?' aria-current="true"':""} class="${doneL[i]?"done":""}"><span class="dot" style="background:${typeCol(l.k)}"></span>${esc(l.t)}</button>`}).join("")).join("");
+  const L=LESSONS[li];
+  let h=`<div class="crs">${esc(L.course)} · lesson ${li+1} of ${LESSONS.length}</div><h2><span class="sw" style="background:${typeCol(L.k)}"></span>${esc(L.t)}</h2>`;
+  h+=L.p.map(p=>`<p>${esc(p).replace(/\b([A-Z]{3,}(?: [A-Z]{3,})?)\b/g,"<b>$1</b>")}</p>`).join("");
+  if(L.demo){const c=byAns(L.demo);if(c)h+=`<div class="demo"><div class="key"><span style="background:var(--def)">definition</span><span style="background:var(--ind)">indicator</span><span style="background:var(--fod)">fodder</span></div><p class="q">${marked(c,{def:1,ind:1,fod:1})} <span style="color:var(--soft)">(${esc(c.e)})</span></p><p style="margin:0">${esc(L.demoNote)}</p></div>`}
+  const tries=(L.try||[]).map(byAns).filter(Boolean);
+  if(tries.length)h+=`<h3 class="tryh">have a go</h3><p style="margin:0;color:var(--soft)">Type your answer and check it. Use the buttons if you get stuck x</p><div class="cards">${tries.map(c=>cardHTML(c,true)).join("")}</div>`;
+  h+=`<div class="lnext">${li>0?`<button data-step="-1">← back</button>`:"<span></span>"}${li<LESSONS.length-1?`<button class="go" data-step="1">next: ${esc(LESSONS[li+1].t)} →</button>`:`<button class="go" data-goto="clues">off to the clue bank →</button>`}</div>`;
+  $("lesson").innerHTML=h;
+}
+if(innerWidth<800)$("lwrap").open=false;
+$("lnav").addEventListener("click",e=>{const b=e.target.closest("[data-li]");if(!b)return;li=+b.dataset.li;saveL();if(innerWidth<800)$("lwrap").open=false;renderLesson();$("lesson").scrollIntoView({block:"start"})});
+$("lesson").addEventListener("click",e=>{
+  const s=e.target.closest("[data-step]");if(s){doneL[li]=1;li+=+s.dataset.step;saveL();renderLesson();scrollTo(0,0);return}
+  const g=e.target.closest("[data-goto]");if(g){doneL[li]=1;saveL();location.hash=g.dataset.goto;return}
+  const k=e.target.closest("[data-check]");if(k){const p=k.closest(".prac"),inp=p.querySelector("input"),norm=x=>x.toUpperCase().replace(/[^A-Z]/g,"");
+    p.querySelector(".ok").textContent=!norm(inp.value)?"type something first x":norm(inp.value)===norm(inp.dataset.ans)?"yes!! nailed it x":"not quite – try a hint"}
+});
+$("lesson").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".prac input"))e.target.closest(".prac").querySelector("[data-check]").click()});
+
 /* ---------- routing ---------- */
-const views=["clues","indicators","techniques","add"];
-function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"clues";for(const x of views)$("v-"+x).classList.toggle("on",x===v);document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));if(v==="indicators")renderBank();if(v==="techniques")renderTechs()}
+const views=["start","clues","indicators","techniques","add"];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"clues";for(const x of views)$("v-"+x).classList.toggle("on",x===v);document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v));if(v==="indicators")renderBank();if(v==="techniques")renderTechs();if(v==="start")renderLesson()}
 addEventListener("hashchange",()=>{route();scrollTo(0,0)});
 
 function renderAll(){renderTypeChips();renderClues();route()}
